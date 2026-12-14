@@ -14,10 +14,24 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render candidate name in heading', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, cv');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Pavel Dytrych');
+  });
+
+  it('should switch headings when language changes to Czech', async () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    app.setLang('cs');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const headings = Array.from(compiled.querySelectorAll('h2')).map((h) =>
+      h.textContent?.trim(),
+    );
+    expect(headings.some((text) => text?.includes('Zkušenosti'))).toBe(true);
+    expect(document.documentElement.lang).toBe('cs');
   });
 });
